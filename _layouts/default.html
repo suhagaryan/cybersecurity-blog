@@ -17,7 +17,7 @@
   <link rel="icon" href="{{ site.baseurl }}/assets/cyber/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/atom+xml" title="Aryan Suhag" href="{{ site.baseurl }}/feed.xml">
   <link rel="preload" href="{{ site.baseurl }}/assets/cyber/headline.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="{{ site.baseurl }}/assets/cyber/blog.css?v=2">
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/cyber/blog.css?v=3">
   <script src="{{ site.baseurl }}/assets/cyber/blog.js" defer></script>
 </head>
 <body id="top" data-base="{{ site.baseurl }}">
@@ -48,8 +48,12 @@
   </header>
   <main id="main">{{ content }}</main>
   <footer id="contact" class="wrap">
+    <address class="direct-contact" aria-label="Contact Aryan Suhag">
+      <a href="mailto:{{ site.contact_email | escape }}"><span>Email</span>{{ site.contact_email | escape }}</a>
+      <a href="tel:{{ site.contact_phone | escape }}"><span>Phone</span>{{ site.contact_phone_display | escape }}</a>
+    </address>
     <span>© {{ site.time | date: "%Y" }} {{ site.title }}</span>
-    <nav aria-label="Social links"><a href="{{ site.linkedin }}">LinkedIn</a><a href="{{ site.github }}">GitHub</a><a href="{{ site.baseurl }}/feed.xml">RSS</a></nav>
+    <nav aria-label="Footer"><a href="{{ site.baseurl }}/about/#tools">Tools</a><a href="{{ site.linkedin }}">LinkedIn</a><a href="{{ site.github }}">GitHub</a><a href="{{ site.baseurl }}/feed.xml">RSS</a></nav>
   </footer>
   <dialog id="finder" aria-labelledby="find-title">
     <h2 class="sr-only" id="find-title">Search posts</h2>

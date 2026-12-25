@@ -14,9 +14,13 @@ permalink: /about/
     <p><a href="{{ site.baseurl }}/projects/#headers"><strong>Security header checker</strong></a> reviews a sample HTTP response for four browser protections and explains what each setting does.</p>
     <p><a href="{{ site.baseurl }}/projects/#logs"><strong>JSON log redactor</strong></a> masks sensitive fields in nested API logs, including cookies, tokens and email addresses.</p>
     <p><a href="{{ site.baseurl }}/projects/#agent"><strong>AI agent safety lab</strong></a> shows how removing tools and requiring human approval change the outcome of an indirect prompt injection.</p>
+    <h2 id="tools">Tools</h2>
+    <dl class="tool-list">
+      {% for group in site.data.stack %}
+        <div><dt>{{ group.name | escape }}</dt><dd>{{ group.items | join: ", " | escape }}</dd></div>
+      {% endfor %}
+    </dl>
     <h2>Earlier experience</h2>
     <p>At AtMa Autotech, I worked with LabVIEW instruments and sensor data. At ATC Telecom Infrastructure, I used Python to clean data and built dashboards to track performance.</p>
-    <h2>Get in touch</h2>
-    <p>Find me on <a href="{{ site.linkedin }}">LinkedIn</a> or <a href="{{ site.github }}">GitHub</a>. You can also follow the blog via <a href="{{ site.baseurl }}/feed.xml">RSS</a>.</p>
   </div>
 </div>

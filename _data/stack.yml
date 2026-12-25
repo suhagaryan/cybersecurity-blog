@@ -1,0 +1,8 @@
+- name: Web and API testing
+  items: [Burp Suite, Postman, OWASP ZAP, Swagger UI]
+- name: Network analysis
+  items: [Wireshark, Nmap, tcpdump]
+- name: Programming
+  items: [Python, Java, JavaScript, Bash, SQL]
+- name: Lab setup
+  items: [Kali Linux, Docker, VMware Fusion, Git]

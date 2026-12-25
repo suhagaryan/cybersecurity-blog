@@ -256,3 +256,13 @@ body:has(dialog[open]){overflow:hidden}
  .demo-bottom button{font-size:.83rem}
  .review strong{font-size:.89rem}
 }
+.tool-list{margin:1.25rem 0 2.4rem;border-bottom:1px solid var(--border)}
+.tool-list>div{display:grid;grid-template-columns:12rem minmax(0,1fr);gap:.25rem 1.4rem;padding:1.05rem 0;border-top:1px solid var(--border);line-height:1.55}
+.tool-list dt{font:700 1.125rem/1.55 var(--display);letter-spacing:-.025em;color:var(--text)}
+.tool-list dd{margin:0;color:#bdbdc6;font-size:1.025rem}
+footer .direct-contact{display:flex;flex-wrap:wrap;gap:1.25rem 4rem;width:100%;font-style:normal;padding-bottom:1.65rem;border-bottom:1px solid var(--border)}
+footer .direct-contact a{display:grid;gap:.3rem;font:700 clamp(1.16rem,1.8vw,1.5rem)/1.35 var(--display);letter-spacing:-.032em;color:var(--text);overflow-wrap:anywhere;min-width:0}
+footer .direct-contact span{font:400 .82rem/1.5 var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--label)}
+footer .direct-contact a:hover,footer .direct-contact a:focus-visible{color:var(--label)}
+footer nav{flex-wrap:wrap;row-gap:.75rem}
+@media(max-width:40rem){.tool-list>div{grid-template-columns:1fr}footer .direct-contact{flex-direction:column;align-items:flex-start}footer nav{column-gap:1.2rem}}
