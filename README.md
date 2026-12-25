@@ -40,4 +40,4 @@ Run `./new-post "My title"` for a new Markdown file or `./new-post -d "My title"
 
 ## Configuration
 
-The project path is set in `_config.yml`. Update `baseurl` if the repository is renamed. The templates live in `_layouts` and `_includes`. Fonts, illustrations, CSS and JavaScript are local to `assets/cyber`. Font licences are included there. Search and the permissions demo run entirely in the browser.
+The project path is set in `_config.yml`. Update `baseurl` if the repository is renamed. The templates live in `_layouts` and `_includes`. Fonts, illustrations, CSS and JavaScript are local to `assets/cyber`. Font licences are included there. Search and the [security projects](https://suhagaryan.github.io/cybersecurity-blog/projects/) run entirely in the browser. The header checker accepts text only. The log redactor is a demonstration for synthetic JSON. Neither tool contacts an external service.

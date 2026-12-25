@@ -1,0 +1,56 @@
+---
+layout: default
+title: Security projects
+section: projects
+permalink: /projects/
+description: "Try a security header checker, a JSON log redactor and an AI agent permissions simulator in your browser."
+---
+<div class="reading projects">
+  <h1>Security projects<span class="cursor" aria-hidden="true"></span></h1>
+  <p class="intro">Three hands-on examples you can run in your browser. Use sample data only.</p>
+  <nav class="choices" aria-label="Choose a project">
+    <a href="#headers" aria-current="location">HTTP headers</a>
+    <a href="#logs">Log redactor</a>
+    <a href="#agent">AI agent</a>
+  </nav>
+  <section data-project="headers" class="demo" aria-labelledby="header-title">
+    <span class="topic">// Web security</span>
+    <h2 id="header-title">Security header checker</h2>
+    <p>Review four browser protections in a sample HTTPS response. Change a line or remove a header to see what changes.</p>
+    <form class="lab" id="header-review">
+      <label for="response">HTTP response headers</label>
+      <textarea id="response" rows="6" maxlength="20000" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">HTTP/2 200
+Content-Type: text/html
+Strict-Transport-Security: max-age=31536000
+Content-Security-Policy: default-src 'self'
+X-Content-Type-Options: nosniff</textarea>
+      <div class="demo-bottom"><button type="submit">Check headers</button><button type="reset">Reset example</button></div>
+    </form>
+    <div class="review" aria-live="polite"></div>
+    <small>Checks pasted text only. No network requests or policy validation. <a href="https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html">OWASP header guide</a></small>
+  </section>
+  <section data-project="logs" class="demo" aria-labelledby="log-title" hidden>
+    <span class="topic">// API security</span>
+    <h2 id="log-title">JSON log redactor</h2>
+    <p>Replace common sensitive fields in a sample API log while keeping event names, request IDs and status codes readable.</p>
+    <form class="lab" id="log-review">
+      <label for="log-data">Sample JSON</label>
+      <textarea id="log-data" rows="8" maxlength="20000" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">{
+  "event": "invoice.read",
+  "request_id": "req_example_32",
+  "user": {"email": "alex@example.com", "id": 7},
+  "headers": {"Authorization": "Bearer demo-only"},
+  "session_id": "example-session",
+  "status": 403
+}</textarea>
+      <div class="demo-bottom"><button type="submit">Redact fields</button><button type="reset">Reset example</button></div>
+    </form>
+    <p class="log-feedback" role="status"></p>
+    <pre class="log-output" hidden></pre>
+    <small>Uses field names only. Free text and unknown keys may still contain private data. <a href="{{ site.baseurl }}/logging-without-secrets/">Read the logging guide</a></small>
+  </section>
+  <div data-project="agent" hidden>
+    {% include security-demo.html %}
+  </div>
+</div>
+<script defer src="{{ site.baseurl }}/assets/cyber/projects.js"></script>

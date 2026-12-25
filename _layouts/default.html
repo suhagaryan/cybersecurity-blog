@@ -17,7 +17,7 @@
   <link rel="icon" href="{{ site.baseurl }}/assets/cyber/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/atom+xml" title="Aryan Suhag" href="{{ site.baseurl }}/feed.xml">
   <link rel="preload" href="{{ site.baseurl }}/assets/cyber/headline.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="{{ site.baseurl }}/assets/cyber/blog.css">
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/cyber/blog.css?v=2">
   <script src="{{ site.baseurl }}/assets/cyber/blog.js" defer></script>
 </head>
 <body id="top" data-base="{{ site.baseurl }}">
@@ -33,9 +33,10 @@
   </svg>
   <header class="topbar">
     <div class="wrap topbar-in">
-      <a class="brand" href="{{ site.baseurl }}/"><svg aria-hidden="true"><use href="#terminal"/></svg>{{ site.title | escape }}</a>
+      <a class="brand" aria-label="Aryan Suhag" href="{{ site.baseurl }}/"><svg aria-hidden="true"><use href="#terminal"/></svg><span>{{ site.title | escape }}</span></a>
       <nav aria-label="Main">
-        <a href="{{ site.baseurl }}/" {% unless page.section == 'about' %}aria-current="page"{% endunless %}>Blog</a>
+        <a href="{{ site.baseurl }}/" {% unless page.section %}aria-current="page"{% endunless %}>Blog</a>
+        <a href="{{ site.baseurl }}/projects/" {% if page.section == 'projects' %}aria-current="page"{% endif %}>Projects</a>
         <a href="{{ site.baseurl }}/about/" {% if page.section == 'about' %}aria-current="page"{% endif %}>About</a>
       </nav>
       <div class="utilities">
