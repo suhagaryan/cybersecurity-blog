@@ -2,15 +2,15 @@
 
 Short articles about web, API and AI security. Built with Jekyll for [GitHub Pages](https://suhagaryan.github.io/cybersecurity-blog/). The existing portfolio is a separate project.
 
-## Publish the site
-
-In this repository, open **Settings → Pages**. Under **Build and deployment**, select **Deploy from a branch**, choose **main** and **/ (root)**, and save. The Pages build appears under **Actions**.
+[Read the blog](https://suhagaryan.github.io/cybersecurity-blog/) · [Write a new post](https://github.com/suhagaryan/cybersecurity-blog/new/gh-pages/_posts) · [Edit a published post](https://github.com/suhagaryan/cybersecurity-blog/tree/gh-pages/_posts)
 
 ## Publish an article from GitHub
 
-1. Open [the posts folder](_posts) and choose **Add file → Create new file**.
+GitHub Pages publishes from the root of **`gh-pages`**. Choose this branch when editing the live blog. Changes made only on `main` stay off the live site.
+
+1. Open [the new post editor](https://github.com/suhagaryan/cybersecurity-blog/new/gh-pages/_posts) while signed in to GitHub.
 2. Use a filename like `2026-12-25-session-timeouts.md`. Change the date and slug for each post.
-3. Copy the template below. Replace the sample text and commit the file to the publishing branch.
+3. Copy the template below. Replace the sample text and commit the file to **gh-pages**. Watch [the Pages build](https://github.com/suhagaryan/cybersecurity-blog/actions) to see when it goes live.
 
 ```markdown
 ---
@@ -34,7 +34,7 @@ Use **Web Security**, **API Security** or **AI Security** for an existing topic.
 
 ## Write locally
 
-With Ruby and Bundler installed, run `bundle install` and `bundle exec jekyll serve --baseurl ""`. Open the address printed by Jekyll.
+Switch to the publishing branch with `git switch gh-pages`. With Ruby and Bundler installed, run `bundle install` and `bundle exec jekyll serve --baseurl ""`. Open the address printed by Jekyll.
 
 Run `./new-post "My title"` for a new Markdown file or `./new-post -d "My title"` for a local draft. The draft folder is ignored by Git. Move finished drafts to `_posts` with a dated filename.
 
