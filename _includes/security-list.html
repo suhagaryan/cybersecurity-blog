@@ -1,0 +1,24 @@
+<section class="posts wrap" aria-labelledby="posts-title" id="posts">
+  <div class="rowhead">
+    <h2 id="posts-title"><span aria-hidden="true">//</span> Latest posts</h2>
+    <div class="filters" role="group" aria-label="Filter by topic" hidden>
+      <button type="button" aria-pressed="true" data-topic="">All</button>
+    </div>
+  </div>
+  <span class="sr-only" role="status" id="filter-result"></span>
+  <div class="cards">
+    {% for post in site.posts %}
+      <article class="card">
+        <a href="{{ post.url | relative_url }}">
+          <div class="cover"><img width="830" height="306" src="{{ post.cover | default: '/assets/cyber/post-6.webp' | relative_url | escape }}" alt="" {% if forloop.index > 3 %}loading="lazy"{% endif %}></div>
+          <div class="details">
+            <div class="meta"><span class="topic">{% include security-topic.html %}</span><span class="dot" aria-hidden="true">·</span><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%b %d, %Y' }}</time></div>
+            <h3>{{ post.title | escape }}</h3>
+            <p>{{ post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 128 | escape }}</p>
+            <span class="time"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>{{ post.minutes | default: 3 }} min read</span>
+          </div>
+        </a>
+      </article>
+    {% endfor %}
+  </div>
+</section>

@@ -1,0 +1,22 @@
+title: Aryan Suhag
+url: "https://suhagaryan.github.io"
+baseurl: "/cybersecurity-blog"
+timezone: Asia/Kolkata
+description: "A cybersecurity blog by Aryan Suhag. Practical notes on securing web applications, APIs and AI agents."
+tagline: Cybersecurity Blog
+author: Aryan Suhag
+linkedin: https://www.linkedin.com/in/aryan-suhag-6ab528310
+github: https://github.com/suhagaryan
+permalink: /:title/
+future: false
+markdown: kramdown
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "" }
+    values: { image: /assets/cyber/hero.webp }
+exclude: [README.md, new-post, Gemfile, Gemfile.lock, vendor]

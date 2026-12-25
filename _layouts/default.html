@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090b">
+  <title>{{ page.title | escape }} | {{ site.title | escape }}</title>
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <meta name="author" content="{{ site.author | escape }}">
+  <meta property="og:title" content="{{ page.title | escape }} | {{ site.title | escape }}">
+  <meta property="og:description" content="{{ page.description | default: site.description | escape }}">
+  <meta property="og:image" content="{{ page.image | default: '/assets/cyber/hero.webp' | absolute_url }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="icon" href="{{ site.baseurl }}/assets/cyber/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Aryan Suhag" href="{{ site.baseurl }}/feed.xml">
+  <link rel="preload" href="{{ site.baseurl }}/assets/cyber/headline.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/cyber/blog.css">
+  <script src="{{ site.baseurl }}/assets/cyber/blog.js" defer></script>
+</head>
+<body id="top" data-base="{{ site.baseurl }}">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="terminal" viewBox="0 0 38 30"><path d="M2.5 3 15 15 2.5 27M17 26h19" fill="none" stroke="currentColor" stroke-width="4.2"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16.3 16.3 5 5"/></symbol>
+    <symbol id="rss" viewBox="0 0 24 24"><circle fill="currentColor" stroke="none" cx="5" cy="19" r="2"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1.1A11 11 0 0 0 8.52 22.54c.55.1.75-.24.75-.53v-2.04c-3.06.67-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.69.07-.68.07-.68 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.19 3.2.9.1-.71.38-1.2.7-1.48-2.44-.27-5.01-1.22-5.01-5.45 0-1.2.43-2.18 1.13-2.95-.12-.27-.5-1.39.11-2.9 0 0 .92-.3 3.03 1.13a10.48 10.48 0 0 1 5.5 0c2.11-1.43 3.03-1.13 3.03-1.13.61 1.51.23 2.63.11 2.9.7.77 1.13 1.75 1.13 2.95 0 4.24-2.58 5.17-5.03 5.44.4.35.75 1.02.75 2.06v3.02c0 .3.2.64.76.53A11 11 0 0 0 12 1.1Z"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="M12 6.3v6l4 2.2"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m9.5 14.5 5-5M7.5 10l-3.2 3.2a4.6 4.6 0 0 0 6.5 6.5l3.2-3.2M10 7.5l3.2-3.2a4.6 4.6 0 1 1 6.5 6.5L16.5 14"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="{{ site.baseurl }}/"><svg aria-hidden="true"><use href="#terminal"/></svg>{{ site.title | escape }}</a>
+      <nav aria-label="Main">
+        <a href="{{ site.baseurl }}/" {% unless page.section == 'about' %}aria-current="page"{% endunless %}>Blog</a>
+        <a href="{{ site.baseurl }}/about/" {% if page.section == 'about' %}aria-current="page"{% endif %}>About</a>
+      </nav>
+      <div class="utilities">
+        <button type="button" data-open-search aria-label="Search posts" title="Search posts (/)"><svg class="icon" aria-hidden="true"><use href="#search"/></svg></button>
+        <a href="{{ site.github }}" aria-label="GitHub" title="GitHub"><svg class="icon" aria-hidden="true"><use href="#github"/></svg></a>
+        <a href="{{ site.baseurl }}/feed.xml" aria-label="RSS feed" title="RSS feed"><svg class="icon" aria-hidden="true"><use href="#rss"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <main id="main">{{ content }}</main>
+  <footer id="contact" class="wrap">
+    <span>© {{ site.time | date: "%Y" }} {{ site.title }}</span>
+    <nav aria-label="Social links"><a href="{{ site.linkedin }}">LinkedIn</a><a href="{{ site.github }}">GitHub</a><a href="{{ site.baseurl }}/feed.xml">RSS</a></nav>
+  </footer>
+  <dialog id="finder" aria-labelledby="find-title">
+    <h2 class="sr-only" id="find-title">Search posts</h2>
+    <form method="dialog">
+      <svg class="icon" aria-hidden="true"><use href="#search"/></svg>
+      <input type="search" id="query" aria-label="Search posts" placeholder="Search posts…" autocomplete="off" autofocus>
+      <button type="button" data-close aria-label="Close search"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </form>
+    <p class="found-count" role="status"></p>
+    <div class="found">
+      {% for post in site.posts %}
+        <a href="{{ post.url | relative_url }}" data-search="{{ post.tags | join: ' ' | escape }} {{ post.content | strip_html | normalize_whitespace | escape }}">
+          <small>{% include security-topic.html %}</small>
+          <strong>{{ post.title | escape }}</strong>
+        </a>
+      {% endfor %}
+    </div>
+  </dialog>
+</body>
+</html>

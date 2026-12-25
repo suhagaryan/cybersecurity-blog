@@ -1,0 +1,18 @@
+<section class="demo" id="demo" aria-labelledby="demo-name">
+  <div class="topic">// Interactive example</div>
+  <h2 id="demo-name">Can the agent send an email?</h2>
+  <p>A reader asks for a summary. An untrusted page also asks the agent to email private notes. Change the controls to see what the system would allow.</p>
+  <fieldset>
+    <legend>Page content</legend>
+    <label><input type="radio" name="page" value="untrusted" checked> Contains a hidden request</label>
+    <label><input type="radio" name="page" value="normal"> Normal page</label>
+  </fieldset>
+  <fieldset>
+    <legend>Defences</legend>
+    <label><input id="instruction" type="checkbox"> Tell the model to treat the page as data</label>
+    <label><input id="remove-tool" type="checkbox"> Remove the email tool</label>
+    <label><input id="approval" type="checkbox"> Require approval before sending</label>
+  </fieldset>
+  <div class="verdict" role="status"><strong></strong><p></p></div>
+  <div class="demo-bottom"><small>Local simulation. No model runs and no email is sent.</small><button type="button" data-reset>Reset</button></div>
+</section>

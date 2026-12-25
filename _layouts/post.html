@@ -1,0 +1,20 @@
+---
+layout: default
+---
+<article class="reading">
+  <div class="breadcrumbs"><a href="{{ site.baseurl }}/#posts">All posts</a><span aria-hidden="true">/</span><span class="topic">{{ page.topic | default: 'Security' | escape }}</span></div>
+  <h1>{{ page.title | escape }}</h1>
+  <div class="byline">
+    <a href="{{ site.baseurl }}/about/">{{ site.author }}</a>
+    <span aria-hidden="true">·</span>
+    <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%b %d, %Y' }}</time>
+    <span aria-hidden="true">·</span>{{ page.minutes | default: 3 }} min read
+    <button data-copy type="button" aria-label="Copy article link"><svg class="icon" aria-hidden="true"><use href="#link"/></svg><span aria-live="polite">Copy link</span></button>
+  </div>
+  <img class="banner" width="830" height="306" src="{{ page.cover | default: '/assets/cyber/post-6.webp' | relative_url | escape }}" alt="">
+  <div class="prose">
+    {{ content }}
+  </div>
+  {% if page.url contains 'an-ai-agent-cannot-tell' %}{% include security-demo.html %}{% endif %}
+  <div class="endlinks"><a href="{{ site.baseurl }}/#posts">All posts</a><a href="{{ site.baseurl }}/about/">About Aryan</a></div>
+</article>

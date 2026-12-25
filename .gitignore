@@ -1,0 +1,11 @@
+_site/
+_drafts/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+.bundle/
+vendor/
+.DS_Store
+.env
+.env.*
+*.log
