@@ -3,11 +3,11 @@ layout: default
 title: Security projects
 section: projects
 permalink: /projects/
-description: "Try a security header checker, a JSON log redactor and an AI agent permissions simulator in your browser."
+description: "Try a security header checker, a JSON log redactor and an AI agent permissions simulator in your browser. Then browse five Python security tools on GitHub."
 ---
 <div class="reading projects">
   <h1>Security projects<span class="cursor" aria-hidden="true"></span></h1>
-  <p class="intro">Three hands-on examples you can run in your browser. Use sample data only.</p>
+  <p class="intro">Three hands-on examples you can run in your browser. Use sample data only. You can also browse <a href="#tools">five Python tools on GitHub</a>.</p>
   <nav class="choices" aria-label="Choose a project">
     <a href="#headers" aria-current="location">HTTP headers</a>
     <a href="#logs">Log redactor</a>
@@ -52,5 +52,36 @@ X-Content-Type-Options: nosniff</textarea>
   <div data-project="agent" hidden>
     {% include security-demo.html %}
   </div>
+  <section class="github-tools" id="tools" aria-labelledby="tools-title">
+    <h2 id="tools-title">Python tools on GitHub</h2>
+    <p>Command-line tools with source code, tests and setup guides.</p>
+    <ul>
+      <li><a href="https://github.com/suhagaryan/roleprobe">
+        <span class="topic">API security</span>
+        <h3>roleprobe</h3>
+        <p>Compares what each user can reach in an API to find IDOR and broken access control. Includes a vulnerable demo API.</p>
+      </a></li>
+      <li><a href="https://github.com/suhagaryan/leakguard">
+        <span class="topic">Code security</span>
+        <h3>leakguard</h3>
+        <p>Finds leaked passwords, keys and tokens in files, staged changes and old git commits.</p>
+      </a></li>
+      <li><a href="https://github.com/suhagaryan/logsentry">
+        <span class="topic">Log analysis</span>
+        <h3>logsentry</h3>
+        <p>Spots brute force, password spraying and web attacks in SSH and web server logs.</p>
+      </a></li>
+      <li><a href="https://github.com/suhagaryan/headercheck">
+        <span class="topic">Web security</span>
+        <h3>headercheck</h3>
+        <p>Checks a live site’s security headers and cookies, with a fix for each problem.</p>
+      </a></li>
+      <li><a href="https://github.com/suhagaryan/passcheck">
+        <span class="topic">Passwords</span>
+        <h3>passcheck</h3>
+        <p>Estimates how guessable a password is and checks known breaches without sending the password.</p>
+      </a></li>
+    </ul>
+  </section>
 </div>
 <script defer src="{{ site.baseurl }}/assets/cyber/projects.js"></script>

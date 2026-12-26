@@ -266,3 +266,14 @@ footer .direct-contact span{font:400 .82rem/1.5 var(--mono);text-transform:upper
 footer .direct-contact a:hover,footer .direct-contact a:focus-visible{color:var(--label)}
 footer nav{flex-wrap:wrap;row-gap:.75rem}
 @media(max-width:40rem){.tool-list>div{grid-template-columns:1fr}footer .direct-contact{flex-direction:column;align-items:flex-start}footer nav{column-gap:1.2rem}}
+.projects .intro a{color:#ff7478;text-decoration:underline;text-underline-offset:.18em}
+.github-tools{margin-top:4.5rem}
+.github-tools h2{font-size:1.75rem}
+.github-tools>p{margin-top:.6rem;color:var(--sub)}
+.github-tools ul{list-style:none;margin:1.6rem 0 0;padding:0;border-top:1px solid var(--border)}
+.github-tools li{border-bottom:1px solid var(--border)}
+.github-tools li a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);grid-template-rows:auto 1fr;gap:.3rem 2rem;padding:1.3rem 0}
+.github-tools h3{grid-column:1;font-size:1.3rem}
+.github-tools li p{grid-area:1/2/3/3;color:var(--sub)}
+.github-tools a:hover h3{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:.2em}
+@media(max-width:38rem){.github-tools li a{grid-template:none}.github-tools li p{grid-area:auto}}
